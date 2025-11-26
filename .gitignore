@@ -1,0 +1,55 @@
+# --------------------
+# Byte-compiled / cache
+# --------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --------------------
+# Virtual environments
+# --------------------
+venv/
+env/
+.venv/
+.env/
+
+# --------------------
+# Distribution / packaging
+# --------------------
+build/
+dist/
+*.egg-info/
+*.egg
+*.whl
+*.tar.gz
+
+# --------------------
+# Logs / temporary files
+# --------------------
+*.log
+*.tmp
+*.swp
+*.swo
+
+# --------------------
+# IDE / editor
+# --------------------
+# VS Code
+.vscode/
+# PyCharm
+.idea/
+*.iml
+
+# --------------------
+# OS-specific
+# --------------------
+# macOS
+.DS_Store
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# --------------------
+# Secrets / configs
+# --------------------
+.env
