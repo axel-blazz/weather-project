@@ -89,5 +89,5 @@ def main():
             connection.close()
             logger.info("Database connection closed.")
 
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()

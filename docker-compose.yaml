@@ -10,7 +10,36 @@ services:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: weather_db
     volumes:
-      - ./postgres_data:/var/lib/postgresql
+      - ./postgres/data:/var/lib/postgresql
+      - ./postgres/airflow_init.sql:/docker-entrypoint-initdb.d/airflow_init.sql
+
+    networks:
+      - my_network
+
+  af:
+    container_name: airflow_container
+    image: apache/airflow:latest
+    ports:
+      # Binds the container's port 8080 to the host's port 8080
+      - 8000:8080
+    environment:
+      AIRFLOW__DATABASE__SQL__ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@db:5432/airflow_db
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      # - ./api-request:/opt/airflow/api-request
+    
+    depends_on:
+      - db
+    
+    networks:
+      - my_network
+    
+    command: >
+      bash -c "airflow db migrate && airflow standalone"
+
+networks:
+  my_network:
+    driver: bridge
 
 volumes:
   postgres_data:
